@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediCare+ Smart Healthcare Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen active">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-logo">❤️ MediCare+</div>
+      <div style="font-size:1rem;opacity:.7;margin-top:.25rem;">Smart Healthcare Management</div>
+      <div class="auth-tagline">Your complete health companion — from lab tests and medicines to specialist doctors, all in one secure platform.</div>
+      <div class="auth-pills">
+        <div class="auth-pill">🔬 50+ Diagnostic Lab Packages</div>
+        <div class="auth-pill">💊 10,000+ Medicines Available</div>
+        <div class="auth-pill">👨‍⚕️ 200+ Specialist Doctors</div>
+        <div class="auth-pill">📰 Curated Health Articles</div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p>Sign in to your health account</p>
+        <div class="field"><label>Email Address</label><input type="email" value="patient@medicare.com" id="login-email"/></div>
+        <div class="field"><label>Password</label><input type="password" value="password" id="login-pass"/></div>
+        <button class="btn-brand" onclick="doLogin()">Sign in to Dashboard</button>
+        <div class="auth-switch">Don't have an account? <a onclick="go('s-register')">Create one</a></div>
+        <div class="auth-switch">Admin Panel Login? <a onclick="window.location.href='http://127.0.0.1:5500/admin/admin.html'">Login Here</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="s-register" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-logo">❤️ MediCare+</div>
+      <div style="font-size:1rem;opacity:.7;margin-top:.25rem;">New Patient Registration</div>
+      <div class="auth-tagline">Join thousands of patients who trust MediCare+ for their health management needs.</div>
+      <div class="auth-pills">
+        <div class="auth-pill">✅ Free to register</div>
+        <div class="auth-pill">🔒 HIPAA-compliant & secure</div>
+        <div class="auth-pill">📱 Access on any device</div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p>Fill in your details to get started</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+          <div class="field"><label>First Name</label><input type="text" placeholder="John"/></div>
+          <div class="field"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" placeholder="john@email.com"/></div>
+        <div class="field"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"/></div>
+        <div class="field"><label>Date of Birth</label><input type="date"/></div>
+        <div class="field"><label>Blood Group</label>
+          <select><option>Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+        </div>
+        <div class="field"><label>Password</label><input type="password" placeholder="Min 8 characters"/></div>
+        <button class="btn-brand" onclick="doRegister()">Create Account</button>
+        <div class="auth-switch">Already have an account? <a onclick="go('s-login')">Sign in</a></div>
+        <div class="auth-switch">Admin Panel Login? <a onclick="window.location.href='http://127.0.0.1:5500/admin/admin.html'">Login Here</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="s-app" class="screen">
+  <div class="topbar">
+    <div class="topbar-logo">❤️ MediCare+</div>
+    <div class="topbar-user">
+      <div class="avatar">JD</div>
+      <span>John Doe</span>
+    </div>
+    <div id="cart-badge" style="background:var(--acc);color:#fff;border-radius:50px;font-size:.78rem;font-weight:600;padding:.3rem .75rem;cursor:pointer;" onclick="navTo('orders')">🛒 Cart (<span id="cart-count">0</span>)</div>
+    <button class="btn-logout" onclick="doLogout()">Logout</button>
+  </div>
+  <div class="nav">
+    <div class="nav-item active" onclick="navTo('dashboard')" id="nav-dashboard">Dashboard</div>
+    <div class="nav-item" onclick="navTo('lab')" id="nav-lab">🔬 Lab Tests</div>
+    <div class="nav-item" onclick="navTo('medicine')" id="nav-medicine">💊 Medicine</div>
+    <div class="nav-item" onclick="navTo('doctors')" id="nav-doctors">👨‍⚕️ Find Doctor</div>
+    <div class="nav-item" onclick="navTo('articles')" id="nav-articles">📰 Articles</div>
+    <div class="nav-item" onclick="navTo('orders')" id="nav-orders">📦 My Orders</div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="tab-dashboard">
+      <div class="dash-greeting">Good morning, John 👋</div>
+      <div class="dash-sub">Here's your health summary for today — Tuesday, April 2026</div>
+      <div class="stat-row">
+        <div class="stat-card green"><div class="stat-icon">🧪</div><div class="stat-num">3</div><div class="stat-lbl">Lab Orders</div></div>
+        <div class="stat-card amber"><div class="stat-icon">💊</div><div class="stat-num">7</div><div class="stat-lbl">Medicines Ordered</div></div>
+        <div class="stat-card blue"><div class="stat-icon">🩺</div><div class="stat-num">2</div><div class="stat-lbl">Appointments</div></div>
+        <div class="stat-card red"><div class="stat-icon">❤️</div><div class="stat-num">98%</div><div class="stat-lbl">Health Score</div></div>
+      </div>
+      <div style="margin-bottom:1rem;font-weight:600;font-size:.95rem;">Quick Access</div>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="navTo('lab')"><div class="quick-icon">🔬</div><div class="quick-name">Lab Tests</div><div class="quick-desc">50+ diagnostic packages</div></div>
+        <div class="quick-card" onclick="navTo('medicine')"><div class="quick-icon">💊</div><div class="quick-name">Buy Medicine</div><div class="quick-desc">Fast home delivery</div></div>
+        <div class="quick-card" onclick="navTo('doctors')"><div class="quick-icon">👨‍⚕️</div><div class="quick-name">Find Doctor</div><div class="quick-desc">Book specialist appointments</div></div>
+        <div class="quick-card" onclick="navTo('articles')"><div class="quick-icon">📰</div><div class="quick-name">Health Articles</div><div class="quick-desc">Expert health tips</div></div>
+        <div class="quick-card" onclick="navTo('orders')"><div class="quick-icon">📦</div><div class="quick-name">My Orders</div><div class="quick-desc">Track all orders</div></div>
+        <div class="quick-card" style="background:var(--brand2);"><div class="quick-icon">🚨</div><div class="quick-name">Emergency</div><div class="quick-desc" style="color:var(--danger);">Call 108 immediately</div></div>
+      </div>
+    </div>
+
+    <!-- LAB TESTS -->
+    <div id="tab-lab" style="display:none;">
+      <div class="sec-head"><div class="sec-title">Lab Test Packages</div><span class="badge badge-brand">50+ packages available</span></div>
+      <div class="pkg-grid" id="pkg-grid"></div>
+    </div>
+
+    <!-- MEDICINE -->
+    <div id="tab-medicine" style="display:none;">
+      <div class="sec-head"><div class="sec-title">Medicine Store</div><span class="badge badge-brand">10,000+ products</span></div>
+      <div class="search-bar"><input type="text" placeholder="Search medicines, vitamins, supplements..." oninput="filterMeds(this.value)"/></div>
+      <div class="filter-pills">
+        <div class="fpill active" onclick="filterCat(this,'All')">All</div>
+        <div class="fpill" onclick="filterCat(this,'Antibiotics')">Antibiotics</div>
+        <div class="fpill" onclick="filterCat(this,'Vitamins')">Vitamins</div>
+        <div class="fpill" onclick="filterCat(this,'Pain Relief')">Pain Relief</div>
+        <div class="fpill" onclick="filterCat(this,'Diabetes')">Diabetes</div>
+        <div class="fpill" onclick="filterCat(this,'Cardiac')">Cardiac</div>
+      </div>
+      <div class="med-grid" id="med-grid"></div>
+    </div>
+
+    <!-- DOCTORS -->
+    <div id="tab-doctors" style="display:none;">
+      <div class="sec-head"><div class="sec-title">Find a Specialist</div><span class="badge badge-brand">200+ doctors</span></div>
+      <div class="search-bar" style="margin-bottom:1rem;">
+        <input type="text" placeholder="Search by specialty, doctor name, hospital..."/>
+      </div>
+      <div class="filter-pills">
+        <div class="fpill active">All Specialties</div>
+        <div class="fpill">Cardiology</div>
+        <div class="fpill">Neurology</div>
+        <div class="fpill">Orthopedics</div>
+        <div class="fpill">Dermatology</div>
+        <div class="fpill">Pediatrics</div>
+      </div>
+      <div class="doc-grid" id="doc-grid"></div>
+    </div>
+
+    <!-- ARTICLES -->
+    <div id="tab-articles" style="display:none;">
+      <div class="sec-head"><div class="sec-title">Health & Wellness Articles</div><span class="badge badge-brand">Expert curated</span></div>
+      <div class="art-grid" id="art-grid"></div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="tab-orders" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;">Shopping Cart</div>
+          <div class="order-section">
+            <div id="cart-items-wrap"></div>
+            <div id="cart-summary"></div>
+            <button class="btn-order" id="place-order-btn" onclick="placeOrder()">Place Order</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1rem;">Order History</div>
+          <div id="order-history"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediCare+ Admin Panel</title>
+<link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+<!-- ══ LOGIN ══════════════════════════════════════════════════ -->
+<div id="s-login" class="screen active">
+  <div class="login-page">
+    <div class="login-bg">
+      <div class="login-bg-circle c1"></div>
+      <div class="login-bg-circle c2"></div>
+    </div>
+    <div class="login-box">
+      <div class="login-brand">
+        <div class="login-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div class="login-brand-name">MediCare+</div>
+          <div class="login-brand-sub">Admin Control Panel</div>
+        </div>
+      </div>
+      <div class="login-card">
+        <div class="login-title">Admin Sign In</div>
+        <div class="login-sub">Access the healthcare management dashboard</div>
+        <div class="lfield">
+          <label>Admin Email</label>
+          <input type="email" id="admin-email" value="admin@medicare.com" placeholder="admin@medicare.com"/>
+        </div>
+        <div class="lfield">
+          <label>Password</label>
+          <input type="password" id="admin-pass" value="admin123" placeholder="Enter password"/>
+          <div class="login-hint">Use the credentials shown below</div>
+        </div>
+        <button class="btn-login" onclick="doAdminLogin()">Sign in to Admin Panel</button>
+        <div class="login-creds">
+          Credentials &nbsp;→&nbsp; <strong>admin@medicare.com</strong> / <strong>admin123</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ════════════════════════════════════════════════════ -->
+<div id="s-app" class="screen">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-top">
+        <div class="sb-brand">
+          <div class="sb-brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <span class="sb-brand-name">MediCare+ <span class="sb-brand-badge">ADMIN</span></span>
+        </div>
+      </div>
+
+      <div class="sb-nav">
+        <div class="sb-section">Overview</div>
+        <div class="sb-item active" onclick="showPanel('dashboard',this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </div>
+
+        <div class="sb-section">Management</div>
+        <div class="sb-item" onclick="showPanel('patients',this)">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span>Patients</span>
+          <span class="sb-count" id="sb-pt-count">8</span>
+        </div>
+        <div class="sb-item" onclick="showPanel('appointments',this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Appointments</span>
+          <span class="sb-count red" id="sb-apt-count">3</span>
+        </div>
+        <div class="sb-item" onclick="showPanel('orders',this)">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span>Orders</span>
+          <span class="sb-count" id="sb-ord-count">6</span>
+        </div>
+        <div class="sb-item" onclick="showPanel('cart',this)">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span>Cart / Items</span>
+        </div>
+        <div class="sb-item" onclick="showPanel('doctors',this)">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span>Doctors</span>
+          <span class="sb-count green" id="sb-dr-count">6</span>
+        </div>
+
+        <div class="sb-section">System</div>
+        <div class="sb-item" onclick="showPanel('settings',this)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings</span>
+        </div>
+      </div>
+
+      <div class="sb-bottom">
+        <div class="sb-user">
+          <div class="sb-user-av">SA</div>
+          <div><div class="sb-user-name">Super Admin</div><div class="sb-user-role">admin@medicare.com</div></div>
+          <button class="btn-logout-sb" onclick="doLogout()" title="Logout">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <span class="tb-title" id="tb-title">Dashboard</span>
+        <div class="tb-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search patients, orders, appointments..." id="global-search" oninput="globalSearch(this.value)"/>
+        </div>
+        <div class="tb-badge" id="notif-badge">3 pending</div>
+        <button class="tb-btn ghost" onclick="exportData()">⬇ Export</button>
+      </div>
+
+      <div class="content">
+
+        <!-- ═══ DASHBOARD PANEL ══════════════════════════════ -->
+        <div id="panel-dashboard" class="panel active">
+          <div class="stats-grid">
+            <div class="stat-box blue"><div class="stat-lbl">Total Patients</div><div class="stat-val blue" id="stat-patients">—</div><div class="stat-change up">↑ 5 this week</div></div>
+            <div class="stat-box green"><div class="stat-lbl">Appointments</div><div class="stat-val green" id="stat-appointments">—</div><div class="stat-change up">↑ 2 today</div></div>
+            <div class="stat-box amber"><div class="stat-lbl">Total Orders</div><div class="stat-val amber" id="stat-orders">—</div><div class="stat-change">2 pending dispatch</div></div>
+            <div class="stat-box teal"><div class="stat-lbl">Revenue</div><div class="stat-val teal" id="stat-revenue">—</div><div class="stat-change up">↑ 18% this month</div></div>
+            <div class="stat-box red"><div class="stat-lbl">Critical Patients</div><div class="stat-val red" id="stat-critical">—</div><div class="stat-change dn">Needs attention</div></div>
+            <div class="stat-box purple"><div class="stat-lbl">Pending Approvals</div><div class="stat-val purple" id="stat-pending">—</div><div class="stat-change">Appointments</div></div>
+          </div>
+
+          <div style="margin-bottom:.75rem;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;">Quick Actions</div>
+          <div class="qa-grid" style="grid-template-columns:repeat(6,1fr);">
+            <div class="qa-card" onclick="showPanel('patients',document.querySelectorAll('.sb-item')[1])">
+              <div class="qa-icon blue"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+              <div class="qa-name">Add Patient</div>
+            </div>
+            <div class="qa-card" onclick="showPanel('appointments',document.querySelectorAll('.sb-item')[2]);setTimeout(()=>openModal('modal-appt'),100)">
+              <div class="qa-icon amber"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="qa-name">New Appointment</div>
+            </div>
+            <div class="qa-card" onclick="showPanel('orders',document.querySelectorAll('.sb-item')[3])">
+              <div class="qa-icon green"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+              <div class="qa-name">View Orders</div>
+            </div>
+            <div class="qa-card" onclick="showPanel('doctors',document.querySelectorAll('.sb-item')[5]);setTimeout(()=>addDoctor(),100)">
+              <div class="qa-icon purple"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+              <div class="qa-name">Add Doctor</div>
+            </div>
+            <div class="qa-card" onclick="showPanel('cart',document.querySelectorAll('.sb-item')[4])">
+              <div class="qa-icon teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+              <div class="qa-name">Manage Cart</div>
+            </div>
+            <div class="qa-card" onclick="exportData()">
+              <div class="qa-icon red"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <div class="qa-name">Export Data</div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-top:1.5rem;">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Recent Orders</span><button class="tb-btn ghost" style="font-size:.72rem;padding:.3rem .7rem;" onclick="showPanel('orders',document.querySelectorAll('.sb-item')[3])">View all</button></div>
+              <div id="dash-orders"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Upcoming Appointments</span><button class="tb-btn ghost" style="font-size:.72rem;padding:.3rem .7rem;" onclick="showPanel('appointments',document.querySelectorAll('.sb-item')[2])">View all</button></div>
+              <div id="dash-appts"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1rem;">
+            <div class="card-head"><span class="card-title">Activity Log</span></div>
+            <div id="activity-feed"></div>
+          </div>
+        </div>
+
+        <!-- ═══ PATIENTS PANEL ══════════════════════════════ -->
+        <div id="panel-patients" class="panel">
+          <div class="filter-row">
+            <div class="fi fi-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search by name, ID, condition..." oninput="renderPatients(this.value)"/>
+            </div>
+            <select class="fi" onchange="filterPatientStatus(this.value)">
+              <option value="">All statuses</option>
+              <option>Active</option><option>Stable</option><option>Critical</option>
+            </select>
+            <button class="tb-btn" onclick="addPatient()">+ Add Patient</button>
+          </div>
+          <div class="two-col" style="align-items:start;">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Patient Registry</span><span class="pill pill-blue" id="pt-count">8 patients</span></div>
+              <div class="tbl-wrap">
+                <table class="data-tbl">
+                  <thead><tr><th>Patient</th><th>Age</th><th>Blood</th><th>Condition</th><th>Last Visit</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody id="pt-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div id="pt-placeholder" class="detail-panel" style="text-align:center;padding:2.5rem 1rem;color:var(--text3);font-size:.82rem;">
+                <svg viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--text3);fill:none;stroke-width:1.5;margin:0 auto .75rem;display:block;"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Select a patient to view details
+              </div>
+              <div id="pt-detail" class="detail-panel" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ APPOINTMENTS PANEL ═══════════════════════════ -->
+        <div id="panel-appointments" class="panel">
+          <div class="filter-row">
+            <div class="fi fi-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search patient, doctor, ID..." oninput="renderAppointments(this.value)"/>
+            </div>
+            <select class="fi" onchange="filterApptStatusPanel(this.value)">
+              <option value="">All statuses</option>
+              <option>Confirmed</option><option>Pending</option><option>Cancelled</option>
+            </select>
+            <select class="fi" onchange="filterApptType(this.value)">
+              <option value="">All types</option>
+              <option>In-person</option><option>Video call</option><option>Phone</option>
+            </select>
+            <button class="tb-btn" onclick="openModal('modal-appt')">+ New Appointment</button>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">All Appointments</span><span class="pill pill-blue" id="apt-count">8 appointments</span></div>
+            <div class="tbl-wrap">
+              <table class="data-tbl">
+                <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Type</th><th>Reason</th><th>Status</th><th>Fee</th><th>Actions</th></tr></thead>
+                <tbody id="apt-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ ORDERS PANEL ════════════════════════════════ -->
+        <div id="panel-orders" class="panel">
+          <div class="filter-row">
+            <div class="fi fi-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search by order ID, patient, type..." oninput="renderOrders(this.value)"/>
+            </div>
+            <select class="fi" onchange="filterOrderStatus(this.value)">
+              <option value="">All statuses</option>
+              <option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option>
+            </select>
+            <select class="fi" onchange="filterOrderType(this.value)">
+              <option value="">All types</option>
+              <option>Medicine</option><option>Lab</option>
+            </select>
+          </div>
+          <div class="two-col" style="align-items:start;">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Order Management</span><span class="pill pill-green" id="ord-count">6 orders</span></div>
+              <div class="tbl-wrap">
+                <table class="data-tbl">
+                  <thead><tr><th>Order ID</th><th>Patient</th><th>Type</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+                  <tbody id="ord-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div id="ord-placeholder" class="detail-panel" style="text-align:center;padding:2.5rem 1rem;color:var(--text3);font-size:.82rem;">
+                <svg viewBox="0 0 24 24" style="width:32px;height:32px;stroke:var(--text3);fill:none;stroke-width:1.5;margin:0 auto .75rem;display:block;"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                Click an order to view details
+              </div>
+              <div id="ord-detail" class="detail-panel" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ CART PANEL ══════════════════════════════════ -->
+        <div id="panel-cart" class="panel">
+          <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.25rem;">
+            <div class="stat-box teal"><div class="stat-lbl">Total Cart Items</div><div class="stat-val teal" id="cart-total-count">—</div></div>
+            <div class="stat-box blue"><div class="stat-lbl">Total Revenue</div><div class="stat-val blue" id="cart-revenue">—</div></div>
+            <div class="stat-box amber"><div class="stat-lbl">Pending Dispatch</div><div class="stat-val amber">2</div></div>
+          </div>
+          <div id="cart-list"></div>
+        </div>
+
+        <!-- ═══ DOCTORS PANEL ═══════════════════════════════ -->
+        <div id="panel-doctors" class="panel">
+          <div class="filter-row">
+            <div class="fi fi-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search by name or specialty..." oninput="renderDoctors(this.value)"/>
+            </div>
+            <select class="fi" onchange="filterDoctorStatus(this.value)">
+              <option value="">All statuses</option>
+              <option>Active</option><option>On Leave</option>
+            </select>
+            <button class="tb-btn" onclick="addDoctor()">+ Add Doctor</button>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Doctor Directory</span><span class="pill pill-green" id="dr-count">6 doctors</span></div>
+            <div class="tbl-wrap">
+              <table class="data-tbl">
+                <thead><tr><th>Doctor</th><th>Specialty</th><th>Hospital</th><th>Experience</th><th>Rating</th><th>Fee</th><th>Appointments</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="dr-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ SETTINGS PANEL ══════════════════════════════ -->
+        <div id="panel-settings" class="panel">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Admin Account</span></div>
+              <div class="mfield"><label>Full Name</label><input type="text" value="Super Admin"/></div>
+              <div class="mfield"><label>Email</label><input type="email" value="admin@medicare.com"/></div>
+              <div class="mfield"><label>New Password</label><input type="password" placeholder="Leave blank to keep current"/></div>
+              <div class="mfield"><label>Role</label><input type="text" value="Super Administrator" readonly/></div>
+              <button class="btn-save" onclick="toast('Account settings saved','success')">Save Changes</button>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">System Settings</span></div>
+              <div class="mfield"><label>Hospital Name</label><input type="text" value="MediCare+ Hospital Network"/></div>
+              <div class="mfield"><label>Support Email</label><input type="email" value="support@medicare.com"/></div>
+              <div class="mfield"><label>Default Appointment Duration</label><select class="fi" style="width:100%;"><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option></select></div>
+              <div class="mfield"><label>Timezone</label><select class="fi" style="width:100%;"><option>Asia/Kolkata (IST +5:30)</option><option>UTC</option></select></div>
+              <button class="btn-save" onclick="toast('System settings saved','success')">Save Settings</button>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Notification Preferences</span></div>
+              <div style="display:flex;flex-direction:column;gap:.75rem;font-size:.82rem;">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox" checked/> New patient registrations</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox" checked/> Appointment confirmations</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox" checked/> Order status changes</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox"/> Critical patient alerts</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;"><input type="checkbox" checked/> Daily summary report</label>
+              </div>
+              <button class="btn-save" style="margin-top:1rem;" onclick="toast('Notifications updated','success')">Save Preferences</button>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Data Management</span></div>
+              <div style="display:flex;flex-direction:column;gap:.75rem;">
+                <button class="tb-btn ghost" style="width:100%;text-align:left;" onclick="exportData()">⬇ Export All Patient Data (CSV)</button>
+                <button class="tb-btn ghost" style="width:100%;text-align:left;" onclick="toast('Appointments exported','success')">⬇ Export Appointments</button>
+                <button class="tb-btn ghost" style="width:100%;text-align:left;" onclick="toast('Orders exported','success')">⬇ Export Order History</button>
+                <button class="btn-danger" style="width:100%;" onclick="toast('Backup created successfully','success')">⬆ Create System Backup</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALS ══════════════════════════════════════════════════ -->
+
+<!-- Patient Modal -->
+<div class="modal-backdrop" id="modal-patient">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">Patient Record</span>
+      <button class="modal-close" onclick="closeModal('modal-patient')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <input type="hidden" id="m-pt-id"/>
+    <div class="mrow">
+      <div class="mfield"><label>Full Name</label><input type="text" id="m-pt-name" placeholder="Patient name"/></div>
+      <div class="mfield"><label>Age</label><input type="number" id="m-pt-age" placeholder="Age"/></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label>Blood Group</label>
+        <select id="m-pt-blood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+      </div>
+      <div class="mfield"><label>Status</label>
+        <select id="m-pt-status"><option>Active</option><option>Stable</option><option>Critical</option></select>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label>Email</label><input type="email" id="m-pt-email" placeholder="patient@email.com"/></div>
+      <div class="mfield"><label>Phone</label><input type="tel" id="m-pt-phone" placeholder="+91 98765 00000"/></div>
+    </div>
+    <div class="mfield"><label>Condition / Diagnosis</label><input type="text" id="m-pt-cond" placeholder="Primary condition"/></div>
+    <div class="mfield"><label>Current Medications</label><textarea id="m-pt-meds" placeholder="List of medications..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('modal-patient')">Cancel</button>
+      <button class="btn-save" onclick="savePatient()">Save Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- Appointment Modal -->
+<div class="modal-backdrop" id="modal-appt">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">New Appointment</span>
+      <button class="modal-close" onclick="closeModal('modal-appt')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <input type="hidden" id="m-apt-id"/>
+    <div class="mrow">
+      <div class="mfield"><label>Patient Name</label><input type="text" id="m-apt-patient" placeholder="Patient name"/></div>
+      <div class="mfield"><label>Doctor</label>
+        <select id="m-apt-doctor">
+          <option>Dr. Ananya Sharma</option><option>Dr. Rajesh Kumar</option>
+          <option>Dr. Priya Nair</option><option>Dr. Suresh Mehta</option>
+          <option>Dr. Amit Verma</option>
+        </select>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label>Date</label><input type="date" id="m-apt-date"/></div>
+      <div class="mfield"><label>Time</label><input type="time" id="m-apt-time" value="10:00"/></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label>Consultation Type</label>
+        <select id="m-apt-type"><option>In-person</option><option>Video call</option><option>Phone</option></select>
+      </div>
+      <div class="mfield"><label>Consultation Fee (₹)</label><input type="number" id="m-apt-fee" placeholder="500"/></div>
+    </div>
+    <div class="mfield"><label>Reason / Chief Complaint</label><input type="text" id="m-apt-reason" placeholder="Reason for visit"/></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('modal-appt')">Cancel</button>
+      <button class="btn-save" onclick="saveAppt()">Save Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Doctor Modal -->
+<div class="modal-backdrop" id="modal-doctor">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">Doctor Record</span>
+      <button class="modal-close" onclick="closeModal('modal-doctor')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <input type="hidden" id="m-dr-id"/>
+    <div class="mfield"><label>Full Name (include Dr.)</label><input type="text" id="m-dr-name" placeholder="Dr. First Last"/></div>
+    <div class="mrow">
+      <div class="mfield"><label>Specialty</label><input type="text" id="m-dr-spec" placeholder="e.g. Cardiologist"/></div>
+      <div class="mfield"><label>Hospital / Clinic</label><input type="text" id="m-dr-hosp" placeholder="Hospital name"/></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><label>Consultation Fee (₹)</label><input type="number" id="m-dr-fee" placeholder="500"/></div>
+      <div class="mfield"><label>Status</label>
+        <select id="m-dr-status"><option>Active</option><option>On Leave</option><option>Inactive</option></select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('modal-doctor')">Cancel</button>
+      <button class="btn-save" onclick="saveDoctor()">Save Doctor</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── Extra filter functions not in admin.js ── -->
+<script>
+function filterPatientStatus(s){
+  const rows=document.querySelectorAll('#pt-tbody tr');
+  rows.forEach(r=>{r.style.display=(!s||r.textContent.includes(s))?'':'none';});
+}
+function filterApptStatusPanel(s){
+  const rows=document.querySelectorAll('#apt-tbody tr');
+  rows.forEach(r=>{r.style.display=(!s||r.textContent.includes(s))?'':'none';});
+}
+function filterApptType(s){
+  const rows=document.querySelectorAll('#apt-tbody tr');
+  rows.forEach(r=>{r.style.display=(!s||r.textContent.includes(s))?'':'none';});
+}
+function filterOrderStatus(s){
+  const rows=document.querySelectorAll('#ord-tbody tr');
+  rows.forEach(r=>{r.style.display=(!s||r.textContent.includes(s))?'':'none';});
+}
+function filterOrderType(s){
+  const rows=document.querySelectorAll('#ord-tbody tr');
+  rows.forEach(r=>{r.style.display=(!s||r.textContent.includes(s))?'':'none';});
+}
+function filterDoctorStatus(s){
+  const rows=document.querySelectorAll('#dr-tbody tr');
+  rows.forEach(r=>{r.style.display=(!s||r.textContent.includes(s))?'':'none';});
+}
+function globalSearch(q){
+  if(!q)return;
+  const lq=q.toLowerCase();
+  const panel=document.querySelector('.panel.active');
+  if(!panel)return;
+  panel.querySelectorAll('tbody tr').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(lq)?'':'none';
+  });
+}
+function exportData(){
+  const csv=['ID,Name,Age,Blood,Condition,Status',...patients.map(p=>`${p.id},${p.name},${p.age},${p.blood},${p.condition},${p.status}`)].join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='patients.csv';a.click();
+  toast('Patients data exported as CSV','success');
+}
+</script>
+<script src="admin.js"></script>
+</body>
+</html>
